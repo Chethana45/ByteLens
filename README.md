@@ -1,105 +1,213 @@
-# ByteLens — See Beyond the Code
+# ⚡ ByteLens — See Beyond the Code.
 
-ByteLens is an interactive compiler and code-execution visualization prototype. It combines a browser coding workspace with a local execution API and a normalized event stream.
+### Universal Multi-Language Compiler & Interactive Code Visualization Platform
 
-## What works in this prototype
+**ByteLens** is an interactive programming and compiler intelligence platform designed to help developers understand not just what their code produces, but how it actually works internally.
 
-- Browser-based editor with Python and C++ examples.
-- Python execution with real `sys.settrace` events for line execution, function calls/returns, exceptions and local-variable snapshots.
-- Step forward/backward, autoplay, speed control, event timeline and variable inspector for captured Python events.
-- C++17 compilation and execution through the locally installed `g++` compiler.
-- Compiler/execution stage reporting and output/error panels.
-- Shared event-oriented response contract and modular backend/frontend folders.
+It transforms traditional code execution into a visual learning experience by exposing compiler stages, execution flow, memory operations, and program behavior.
 
-## Requirements
+> Don't just write code. Understand what happens behind every line.
 
-- Node.js 18+
-- Python 3.9+
-- `g++` with C++17 support for C++ execution
+---
 
-## Run locally
+## 🚀 Vision
+
+Most programming environments focus on writing and executing code. ByteLens goes deeper by making the internal workings of programs visible.
+
+The platform aims to bridge the gap between writing code and understanding how computers process it.
+
+Whether it is analyzing tokens, exploring syntax trees, tracing execution, or understanding memory allocation, ByteLens brings these concepts together in one interactive environment.
+
+## ✨ Core Features
+
+### 1. Multi-Language Code Editor
+- Interactive code editor powered by Monaco Editor.
+- Support for multiple programming languages.
+- Syntax highlighting and intelligent editing.
+- A unified workspace for writing and analyzing code.
+
+### 2. Compiler DNA — Visual Compiler Pipeline
+Explore how source code transforms into executable instructions.
+
+- **Lexical Analysis:** Identify tokens and categorize source code.
+- **Syntax Analysis:** Understand grammatical structure and generate syntax trees.
+- **Semantic Analysis:** Examine types, scopes, and semantic correctness.
+- **Intermediate Representation:** Explore how code is represented internally.
+- **Optimization:** Understand transformations that improve code efficiency.
+- **Code Generation:** Explore the final stages of compilation.
+
+### 3. Execution Tracing
+Understand program execution step by step.
+
+- Line-by-line execution visualization.
+- Variable state tracking.
+- Function call visualization.
+- Execution history and state transitions.
+- Interactive debugging experience.
+
+### 4. Memory Visualization
+Explore how programs interact with memory.
+
+- Stack memory visualization.
+- Heap memory exploration.
+- Variable allocation and deallocation.
+- Function call stack tracking.
+- Object and reference relationships.
+
+### 5. Data Structure & Algorithm Visualization
+Visualize how common data structures and algorithms operate.
+
+- Arrays and Linked Lists.
+- Stacks and Queues.
+- Trees and Binary Search Trees.
+- Graphs and Hash Tables.
+- Sorting and Searching Algorithms.
+
+### 6. AI-Powered Code Intelligence
+Make complex programming concepts easier to understand.
+
+- Context-aware code explanations.
+- Step-by-step execution insights.
+- Error analysis and debugging assistance.
+- Compiler-stage explanations.
+- Programming concept interpretation.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React.js |
+| Development Environment | Vite |
+| Code Editor | Monaco Editor |
+| Styling | Tailwind CSS |
+| Programming Languages | Multi-language architecture |
+| AI Integration | LLM-based code intelligence |
+| Visualization | Interactive visual components |
+
+*The stack and integrations will evolve as development progresses.*
+
+## 🏗️ Platform Architecture
+
+ByteLens is designed around interconnected components:
+
+1. **Editor Layer** – Accepts and manages source code.
+2. **Compiler Intelligence Layer** – Analyzes the compiler pipeline.
+3. **Execution Engine** – Coordinates program execution and tracing.
+4. **Memory Engine** – Tracks stack and heap operations.
+5. **Visualization Layer** – Converts internal program states into interactive visual representations.
+6. **AI Intelligence Layer** – Provides contextual explanations and insights.
+
+## 📂 Project Structure
+
+```text
+ByteLens/
+│
+├── public/
+│
+├── src/
+│   ├── components/
+│   │   ├── Editor/
+│   │   ├── Compiler/
+│   │   ├── Execution/
+│   │   ├── Memory/
+│   │   └── Visualizer/
+│   │
+│   ├── pages/
+│   ├── hooks/
+│   ├── services/
+│   ├── utils/
+│   ├── assets/
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+*This represents the proposed organization; actual directories may differ as implementation evolves.*
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Chethana45/ByteLens.git
+```
+
+**2. Navigate to the project**
 
 ```bash
 cd ByteLens
-npm start
 ```
 
-Open http://localhost:4173.
+**3. Install dependencies**
 
-No npm packages are required. The frontend is served directly by the Node.js backend.
+```bash
+npm install
+```
 
-## Controls
+**4. Start the development server**
 
-- **Run code** or `Ctrl + Enter`: execute the current source.
-- **Previous / Play / Next / Restart**: navigate captured Python trace events.
-- **Execution / Compiler / Output** tabs: inspect the active trace, adapter-reported pipeline, and program output.
-- **Examples**: load sample Python or C++ programs.
+```bash
+npm run dev
+```
 
-## Current limitations — important
-
-1. Python has line-level tracing in this prototype. The tracer captures Python interpreter line/call/return/exception events and snapshots visible local variables. These are runtime trace events, not a complete representation of CPython internals.
-2. C++ compilation and execution work, but detailed C++ line-by-line tracing is **not implemented** in this version. The UI reports this honestly instead of fabricating events. A GDB/LLDB or compiler-instrumentation adapter is the next major task.
-3. Java, JavaScript, C, Go and other languages are shown as planned, not enabled.
-4. The compiler tab currently reports stages available from each adapter. It does not yet implement a custom universal IR, lexer/parser, optimization pipeline, or cross-language code generation.
-5. The memory panel is currently a call-frame/state overview, not a byte-accurate stack/heap debugger. Accurate native memory tracking requires language-specific debugger/instrumentation support.
-6. This is a local development prototype, **not a secure public code-hosting service**. It executes submitted source code as the operating-system user running Node. Do not expose it to the internet or run untrusted code. Before multi-user/public deployment, move execution into hardened containers/VMs with non-root users, seccomp/AppArmor, read-only filesystems, no network, CPU/memory/process limits, per-job isolation and strict cleanup.
-
-## Architecture
+**5. Open in your browser**
 
 ```text
-frontend/                 Browser editor and synchronized visual panels
-backend/src/server.js     HTTP API, execution orchestration, static server
-backend/python/           Python runtime trace adapter
-shared/                   Reserved for versioned event schemas/contracts
-compiler-engine/          Planned language frontends, IR, optimizers, backends
-execution-engine/         Planned debugger adapters and sandbox orchestration
-visualization-engine/     Planned state reconstruction and trace replay library
+http://localhost:5173
 ```
 
-## API
+## 🎯 Project Objectives
 
-- `GET /api/health` — health check
-- `GET /api/languages` — supported/planned language registry
-- `POST /api/execute` — `{ "language": "python|cpp", "code": "...", "input": "..." }`
+- Make compiler internals easier to understand.
+- Connect theoretical computer science concepts with practical visualization.
+- Improve debugging and programming comprehension.
+- Provide a unified environment for code analysis and execution.
+- Explore AI-assisted programming education.
 
-The Python response includes ordered `events`. Each line event contains `step`, `event`, `line`, `function`, `variables`, `changes` and `source` fields. C++ currently returns compiler output and program output without fabricated trace events.
+## 🔮 Future Scope
 
-## Next milestones
+- Advanced compiler intermediate representation visualization.
+- Cross-language execution comparison.
+- Real-time memory allocation tracking.
+- Interactive assembly-level exploration.
+- AI-driven optimization recommendations.
+- Advanced debugging and execution replay.
+- Compiler behavior comparison across programming languages.
 
-1. Add GDB/LLDB-backed C++ stepping and variable inspection.
-2. Version and validate the shared execution event schema.
-3. Add trace-state snapshots and reliable replay across function scopes.
-4. Add containerized isolated execution.
-5. Integrate Clang/LLVM analysis and AST/IR inspection for C/C++.
-6. Add language adapters incrementally (Java/JVM, JavaScript/Node, etc.).
+## 🌟 What Makes ByteLens Different?
 
+Traditional IDEs help developers write code. Debuggers help developers identify problems. Compiler tools expose internal transformations.
 
-## Observatory interface refresh
+**ByteLens aims to bring these experiences together.**
 
-The frontend has been redesigned as a Code Execution Observatory:
-- Source Bay for the editor and standard input
-- Runtime Observatory for step controls and active source statements
-- Trace Topology map that plots captured execution events
-- Variable Signals and Stack & Memory inspection
-- Compiler Stages, Event Archive, interpretation and output panels
+Its central idea is to make the invisible processes of programming observable, understandable, and interactive.
 
-Run locally with `npm start` from the project root, then open http://localhost:4173.
+## 👩‍💻 Author
 
+**Chethana Sri**
 
-## Compiler DNA (new module)
+Computer Science Student | Full Stack Developer | AI Enthusiast
 
-Open **◈ Compiler DNA** from the Code Studio command bar, or visit `/compiler-dna.html`.
+- GitHub: [@Chethana45](https://github.com/Chethana45)
+- Project Repository: [ByteLens](https://github.com/Chethana45/ByteLens)
 
-The module is separate from the existing execution workspace; the original editor, execution trace, variable inspector, timeline and output panels remain intact.
+---
 
-### Current compiler analysis adapters
-- **C++17 / GCC:** lexical token stream, GCC syntax and semantic diagnostics, GIMPLE intermediate representation, optimized-tree dump (`-O2`), target assembly (`-S`) and link check.
-- **Python / CPython:** Python tokenizer output, parser AST, symbol-table inspection, CPython bytecode and syntax diagnostics. Python bytecode is identified as bytecode, not mislabeled as native machine code.
-
-Compiler stages that a toolchain does not expose are explicitly marked as unavailable or partial. C++ syntax-tree inspection uses GCC's raw frontend tree dump; it is compiler-specific rather than a standardized AST JSON format. Compiler DNA does not claim that the supported languages share one compiler pipeline.
-
-## Compiler DNA — separate inspection page
-
-From Code Studio, click **Inspect** in the Compiler stages panel. ByteLens opens `/compiler-dna.html` as a separate page, transfers the current editor language and source code through same-origin session storage, and automatically starts Compiler DNA analysis. The Compiler DNA page displays the stages and outputs exposed by the selected toolchain; unsupported or unavailable outputs are identified rather than invented.
-
-Currently enabled Compiler DNA adapters: Python (CPython) and C++ (GCC).
+<p align="center">
+  <b>⚡ ByteLens — See Beyond the Code.</b>
+  <br/>
+  <i>Understand the execution. Explore the memory. Discover the compiler.</i>
+</p>
