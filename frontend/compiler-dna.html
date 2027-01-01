@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18"><title>ByteLens — Compiler DNA Laboratory</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/compiler-dna.css">
+</head>
+<body class="dna-page">
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark"><span>◉</span></span><span class="brand-copy"><b>BYTE<span>LENS</span></b><small>COMPILER DNA LABORATORY</small></span></a>
+  <div class="session-strip"><span class="live-dot"></span><span id="dnaServerStatus">Compiler analysis ready</span><i></i><span class="session-label">TRANSLATION SESSION</span></div>
+  <div class="top-actions"><a class="back-link" href="/">← Code Studio</a><span class="avatar">BL</span></div>
+</header>
+<nav class="dna-nav"><div><span class="eyebrow">BYTE LENS MODULE / 04</span><h1>Compiler DNA <em>·</em> <small>See how source code transforms</small></h1></div><span class="dna-tag">SOURCE → REPRESENTATION → TARGET</span></nav>
+<main class="dna-layout">
+<section class="dna-source panel">
+  <div class="panel-head"><div><span class="eyebrow">SOURCE INPUT</span><h2>Program source</h2></div><div class="source-actions"><select id="dnaLanguage"><option value="cpp">C++17 · GCC</option><option value="python">Python 3 · CPython</option></select><button id="dnaExample" class="quiet-btn">Load sample</button></div></div>
+  <textarea id="dnaCode" spellcheck="false" aria-label="Compiler DNA source code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 10;
+    int b = 20;
+    int sum = a + b;
+    cout &lt;&lt; "Sum = " &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</textarea>
+  <div class="source-foot"><span id="dnaLineCount">9 lines</span><span>Analysis is performed by the selected language toolchain</span></div>
+  <button id="analyzeBtn" class="run-btn analyze-btn"><span>◈</span> Analyze compilation <kbd>Ctrl ↵</kbd></button>
+</section>
+<section class="dna-pipeline panel">
+  <div class="panel-head"><div><span class="eyebrow">COMPILER JOURNEY</span><h2>Transformation pipeline</h2></div><span class="status-pill idle" id="dnaStatus">● Awaiting source</span></div>
+  <div class="pipeline-rail" id="dnaPipeline"><div class="pipeline-placeholder">Run analysis to reveal the stages reported by your compiler.</div></div>
+  <div class="stage-detail" id="stageDetail"><div class="stage-icon">λ</div><div><span class="eyebrow">SELECT A STAGE</span><h3>Compiler stages will appear here</h3><p>Choose a stage after analysis to inspect its output and explanation.</p></div></div>
+</section>
+<section class="dna-output-grid">
+  <article class="panel dna-card tokens-card"><div class="panel-head"><div><span class="eyebrow">STAGE 01</span><h2>Lexical token stream</h2></div><span class="count-pill" id="tokenCount">0 tokens</span></div><div class="token-filter"><input id="tokenSearch" placeholder="Filter tokens…" aria-label="Filter tokens"><select id="tokenKind"><option value="all">All token types</option><option value="keyword">Keywords</option><option value="identifier">Identifiers</option><option value="number">Numbers</option><option value="string">Strings</option><option value="operator">Operators</option><option value="delimiter">Delimiters</option></select></div><div class="table-scroll"><table class="token-table"><thead><tr><th>Line</th><th>Token</th><th>Classification</th></tr></thead><tbody id="tokenRows"><tr><td colspan="3" class="empty-cell">Tokens will be listed after analysis.</td></tr></tbody></table></div></article>
+  <article class="panel dna-card"><div class="panel-head"><div><span class="eyebrow">STAGE 02</span><h2>Syntax tree / structure</h2></div><span class="count-pill" id="astCount">AST</span></div><div class="tree-view" id="astView"><div class="empty-cell">The parser structure will appear here when available.</div></div><p class="card-note" id="astNote">AST availability depends on the selected language adapter.</p></article>
+  <article class="panel dna-card wide-card"><div class="panel-head"><div><span class="eyebrow">STAGES 03–07</span><h2>Compiler representations</h2></div><div class="representation-tabs" id="representationTabs"><button class="rep-tab active" data-rep="ir">Intermediate code</button><button class="rep-tab" data-rep="optimized">Optimized</button><button class="rep-tab" data-rep="assembly">Target assembly</button><button class="rep-tab" data-rep="diagnostics">Diagnostics</button></div></div><pre class="representation-view" id="representationView">Run analysis to inspect compiler-generated representations.</pre><p class="card-note" id="representationNote">Compiler-generated output is displayed without inventing missing stages.</p></article>
+  <article class="panel dna-card wide-card"><div class="panel-head"><div><span class="eyebrow">TRANSFORMATION TRACKING</span><h2>Source-to-stage relationship</h2></div><span class="count-pill">Traceability</span></div><div class="transform-flow" id="transformFlow"><div class="flow-empty">Select a source token or compiler stage to inspect its relationship to the generated representation.</div></div></article>
+</section>
+<section class="panel dna-diagnostics"><div class="panel-head"><div><span class="eyebrow">COMPILER FEEDBACK</span><h2>Diagnostics & stage notes</h2></div><span class="count-pill" id="diagnosticCount">No diagnostics</span></div><pre id="diagnosticsView" class="diagnostics-view">Compiler messages will appear here after analysis.</pre></section>
+</main>
+<footer class="footer"><span><b>BYTE<span>LENS</span></b> <i>·</i> COMPILER DNA</span><span>Compiler outputs are toolchain-specific; unavailable stages are labelled honestly.</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/compiler-dna.js"></script>
+</body></html>

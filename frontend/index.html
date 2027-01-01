@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18"><title>ByteLens — Code Execution Observatory</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark"><span>◉</span></span>
+      <span class="brand-copy"><b>BYTE<span>LENS</span></b><small>CODE EXECUTION OBSERVATORY</small></span>
+    </a>
+    <div class="session-strip"><span class="live-dot"></span><span id="serverStatus">Connecting to engine…</span><i></i><span class="session-label">LOCAL SESSION</span></div>
+    <div class="top-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button><span class="avatar">BL</span></div>
+  </header>
+
+  <nav class="commandbar">
+    <div class="crumb"><span class="crumb-muted">WORKSPACE</span><b>/</b><span id="filename">main.py</span><span class="unsaved" id="unsaved">●</span></div>
+    <div class="command-actions">
+      <span class="engine-tag"><span class="tiny-dot"></span><span id="languageMode">Python trace mode</span></span>
+      <select id="language" aria-label="Programming language"><option value="python">Python 3</option><option value="cpp">C++17</option><option value="java" disabled>Java · planned</option><option value="javascript" disabled>JavaScript · planned</option></select>
+      <a class="quiet-btn dna-launch" href="/compiler-dna.html">◈ Compiler DNA</a><button class="quiet-btn" id="examplesBtn">Load example <span>⌄</span></button>
+      <button class="run-btn" id="runBtn"><span>▶</span> Run program <kbd>Ctrl ↵</kbd></button>
+    </div>
+  </nav>
+
+  <main class="observatory">
+    <section class="source-zone">
+      <div class="zone-head">
+        <div class="zone-title"><span class="zone-index">01</span><div><span class="eyebrow">SOURCE BAY</span><h1>Program editor</h1></div></div>
+        <div class="file-state"><span class="file-dot"></span><span id="filenameMirror">SOURCE</span><span class="muted">UTF-8</span></div>
+      </div>
+      <div class="editor-frame">
+        <div class="editor-topline"><span><i class="window-dot red"></i><i class="window-dot amber"></i><i class="window-dot green"></i></span><span class="editor-path">/ workspace / source</span><span class="editor-mode">EDITING</span></div>
+        <div class="editor-wrap"><div class="line-gutter" id="gutter"></div><textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Source code editor"></textarea></div>
+        <div class="editor-footer"><span id="cursorInfo">Ln 1, Col 1</span><span>INDENT 4&nbsp; · &nbsp;UTF-8</span></div>
+      </div>
+      <div class="input-dock">
+        <div class="dock-heading"><span class="eyebrow">INPUT CHANNEL</span><span class="tiny muted">STDIN · OPTIONAL</span></div>
+        <textarea id="stdin" rows="2" placeholder="Provide input to your program…"></textarea>
+        <div class="dock-foot"><button class="quiet-btn" id="resetBtn">↺ Restore sample</button><span class="tiny muted">Input is passed to the selected runtime</span></div>
+      </div>
+      <div class="source-note"><span class="note-symbol">i</span><span>Source stays in your local workspace. Run to create an execution trace.</span></div>
+    </section>
+
+    <section class="execution-zone">
+      <div class="zone-head">
+        <div class="zone-title"><span class="zone-index cyan">02</span><div><span class="eyebrow">RUNTIME OBSERVATORY</span><h2>Execution field</h2></div></div>
+        <span class="status-pill idle" id="runStatus">● Ready</span>
+      </div>
+      <div class="execution-card">
+        <div class="step-head">
+          <div class="step-count"><span class="eyebrow">TRACE POSITION</span><b id="stepCount">Step 0 / 0</b><small id="stepEvent">Waiting for execution</small></div>
+          <div class="step-controls"><button class="control-btn" id="prevBtn" title="Previous step">←</button><button class="control-btn primary" id="playBtn" title="Play or pause">▶</button><button class="control-btn" id="nextBtn" title="Next step">→</button><button class="control-btn" id="restartBtn" title="Restart">↺</button><select id="speedSelect" class="speed-select"><option value="1200">0.5×</option><option value="650" selected>1×</option><option value="250">2×</option></select></div>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="operation-block">
+          <div class="operation-orbit"><span>λ</span><i></i></div>
+          <div class="operation-copy"><span class="eyebrow">CURRENT EVENT / OPERATION</span><h3 id="operationTitle">Awaiting first execution event</h3><p id="operationDescription">Run a program to observe the statement, function call or state transition happening at each step.</p></div>
+          <div class="line-coordinate" id="lineBadge">—</div>
+        </div>
+        <div class="source-location"><div class="mini-heading">ACTIVE SOURCE STATEMENT</div><code id="sourceLine">No active execution line</code></div>
+      </div>
+
+      <div class="map-card">
+        <div class="map-heading"><div><span class="eyebrow">TRACE TOPOLOGY</span><h3>Execution path</h3></div><span class="map-legend"><i></i> observed events</span></div>
+        <div class="execution-map" id="executionMap">
+          <div class="map-empty"><span class="map-cross">＋</span><b>Execution path will form here</b><small>Each captured event becomes a point in the program's journey.</small></div>
+        </div>
+      </div>
+
+      <div class="lower-inspection">
+        <section class="inspect-card">
+          <div class="inspect-heading"><div><span class="eyebrow">STATE / 03</span><h3>Variable signals</h3></div><span class="tiny muted" id="variableCount">0 values</span></div>
+          <div id="variables" class="variable-list"><div class="empty-state compact">Variables appear as execution progresses.</div></div>
+        </section>
+        <section class="inspect-card">
+          <div class="inspect-heading"><div><span class="eyebrow">CALL MODEL / 04</span><h3>Stack & memory</h3></div><span class="tiny muted">Observed frames</span></div>
+          <div id="callStack" class="stack-list"><div class="empty-state compact">No active function frames.</div></div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="side-zone">
+      <section class="side-card compiler-card">
+        <div class="side-heading"><div><span class="eyebrow">TRANSLATION / 05</span><h3>Compiler stages</h3></div><a class="mini-tab inspect-link" id="openCompilerDNA" href="/compiler-dna.html" title="Open the separate Compiler DNA page">Inspect ↗</a></div>
+        <div class="pipeline-list" id="pipelineList"><div class="empty-state compact">Run a program to inspect reported stages.</div></div>
+        <p class="side-footnote">Stages are shown only when reported by the selected language adapter.</p>
+      </section>
+      <section class="side-card">
+        <div class="side-heading"><div><span class="eyebrow">EVENT ARCHIVE / 06</span><h3>Execution history</h3></div><span class="tiny muted" id="eventCount">0 events</span></div>
+        <div id="timeline" class="timeline"><div class="empty-state compact">Captured events will appear here.</div></div>
+      </section>
+      <section class="side-card insight-card">
+        <div class="insight-glyph">✳</div><div><span class="eyebrow">BYTELENS INTERPRETATION</span><p id="insightText">Your program's behaviour will be translated into a step-by-step explanation grounded in observed execution data.</p></div>
+      </section>
+      <section class="side-card output-card">
+        <div class="side-heading"><div><span class="eyebrow">RESULT CHANNEL / 07</span><h3>Program output</h3></div><button class="text-btn" id="copyOutput">Copy</button></div>
+        <pre class="output-box" id="outputBox">Output will appear after execution.</pre><div class="error-box hidden" id="errorBox"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer"><span><b>BYTE<span>LENS</span></b> <i>·</i> 0.2 OBSERVATORY BUILD</span><span>LOCAL DEVELOPMENT SESSION <i>·</i> Do not expose this execution server to untrusted users</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop hidden" id="examplesModal"><div class="modal"><div class="modal-head"><div><span class="eyebrow">SOURCE LIBRARY</span><h2>Choose a program to inspect</h2></div><button class="icon-btn" id="closeModal">✕</button></div><div id="exampleList" class="example-list"></div></div></div>
+<script src="/app.js"></script>
+</body></html>

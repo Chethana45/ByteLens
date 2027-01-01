@@ -1,0 +1,8 @@
+{
+  "name": "bytelens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ByteLens - an interactive multi-language compiler and execution visualizer",
+  "scripts": {"start": "node backend/src/server.js", "dev": "node --watch backend/src/server.js"},
+  "engines": {"node": ">=18"}
+}

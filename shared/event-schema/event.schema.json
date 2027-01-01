@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bytelens.local/schemas/execution-event.schema.json",
+  "title": "ByteLens Execution Event",
+  "type": "object",
+  "required": ["step", "event", "language"],
+  "properties": {
+    "executionId": {"type": "string"},
+    "step": {"type": "integer", "minimum": 1},
+    "event": {"enum": ["line", "variable_update", "function_call", "function_return", "condition_evaluated", "memory_allocate", "memory_release", "exception"]},
+    "language": {"type": "string"},
+    "line": {"type": ["integer", "null"], "minimum": 1},
+    "column": {"type": ["integer", "null"], "minimum": 1},
+    "function": {"type": ["string", "null"]},
+    "source": {"type": ["string", "null"]},
+    "variables": {"type": "object"},
+    "changes": {"type": "object"},
+    "returnValue": {},
+    "error": {"type": "string"},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": true
+}
